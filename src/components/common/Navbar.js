@@ -56,11 +56,19 @@ const Navbar = ({ onSearch, showSearch }) => {
     onSearch(query);
   };
 
+  const handleReportsClick = () => {
+    navigate("/department-reports");
+  };
+
   return (
     <StyledAppBar position="static">
       <StyledToolbar>
-        <StyledTypography variant="h6">Manager's Page</StyledTypography>
+        <StyledTypography variant="h6">EMS</StyledTypography>
         <div>
+          <StyledButton onClick={handleReportsClick}>
+            Department Reports
+          </StyledButton>
+          
           {showSearch && (
             <StyledTextField
               label="Search Employees"
@@ -70,12 +78,7 @@ const Navbar = ({ onSearch, showSearch }) => {
               onChange={handleSearchChange}
             />
           )}
-          <StyledButton component={Link} to="/employeemanagement">
-            Employee Management
-          </StyledButton>
-          <StyledButton component={Link} to="/taskmanagement">
-            Task Management
-          </StyledButton>
+          
           <StyledButton component={Link} to="/settings">
             Settings
           </StyledButton>

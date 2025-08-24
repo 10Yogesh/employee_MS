@@ -7,16 +7,12 @@ import {
 } from "react-router-dom";
 import LoginPage from "./pages/LoginPage";
 import EmployeeManagementPage from "./pages/EmployeeManagementPage";
-import TaskManagementPage from "./pages/TaskManagementPage";
 import SettingsPage from "./pages/SettingsPage";
-import EmployeePage from "./pages/EmployeePage";
 import "./App.css";
 import EmployeeProvider from "./contexts/EmployeeContext";
-import TaskProvider from "./contexts/TaskContext";
-import EmployeeTaskProvider from "./contexts/EmployeeTaskContext";
 import { isAuthenticated, getUserRole } from "./utils/auth";
-import BroadcastMessageProvider from "./contexts/BroadcastMessageContext";
-import AttachFilesPage from "./pages/AttachFilesPage";
+import DepartmentDistributionReport from './components/DepartmentDistributionReport';
+
 
 const PrivateRoute = ({ element: Element, roles, ...rest }) => {
   const isAuth = isAuthenticated();
@@ -32,62 +28,44 @@ const PrivateRoute = ({ element: Element, roles, ...rest }) => {
 const App = () => {
   return (
     <EmployeeProvider>
-      <TaskProvider>
-        <EmployeeTaskProvider>
-          <BroadcastMessageProvider>
-            <Router>
-              <Routes>
-                <Route path="/" element={<LoginPage />} />
-                <Route
-                  path="/employeemanagement"
-                  element={
-                    <PrivateRoute
-                      element={EmployeeManagementPage}
-                      roles={["manager"]}
-                    />
-                  }
-                />
-                <Route
-                  path="/taskmanagement"
-                  element={
-                    <PrivateRoute
-                      element={TaskManagementPage}
-                      roles={["manager"]}
-                    />
-                  }
-                />
-                <Route
-                  path="/settings"
-                  element={
-                    <PrivateRoute
-                      element={SettingsPage}
-                      roles={["manager", "employee"]}
-                    />
-                  }
-                />
-                <Route
-                  path="/employee"
-                  element={
-                    <PrivateRoute element={EmployeePage} roles={["employee"]} />
-                  }
-                />
-                <Route
-                  path="/attach-files"
-                  element={
-                    <PrivateRoute
-                      element={AttachFilesPage}
-                      roles={["employee"]}
-                    />
-                  }
-                />
+      <Router>
+        <Routes>
+          <Route path="/" element={<LoginPage />} />
+          <Route
+            path="/employeemanagement"
+            element={
+              <PrivateRoute
+                element={EmployeeManagementPage}
+                roles={["manager"]}
+              />
+            }
+          />
+          
+          <Route
+            path="/settings"
+            element={
+              <PrivateRoute
+                element={SettingsPage}
+                roles={["manager", "employee"]}
+              />
+            }
+          />
+          
+          
+          <Route
+            path="/department-reports"
+            element={
+              <PrivateRoute
+                element={DepartmentDistributionReport}
+                roles={["manager"]}
+              />
+            }
+          />
 
-                {/* Redirect to login page if any other path is hit */}
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
-            </Router>
-          </BroadcastMessageProvider>
-        </EmployeeTaskProvider>
-      </TaskProvider>
+          
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Router>
     </EmployeeProvider>
   );
 };

@@ -3,16 +3,10 @@ import {
   Container,
   Typography,
   Button,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  TextField,
   Divider,
 } from "@mui/material";
 import { styled } from "@mui/system";
 import { EmployeeContext } from "../contexts/EmployeeContext";
-import { BroadcastMessageContext } from "../contexts/BroadcastMessageContext";
 import Navbar from "../components/common/Navbar";
 import EmployeeList from "../components/EmployeeManagement/EmployeeList";
 import EmployeeForm from "../components/EmployeeManagement/EmployeeForm";
@@ -38,7 +32,6 @@ const StyledButton = styled(Button)(({ theme }) => ({
 const EmployeeManagementPage = () => {
   const { isAddingEmployee, currentEmployee, employees, searchEmployees } =
     useContext(EmployeeContext);
-  const { sendBroadcastMessage } = useContext(BroadcastMessageContext);
   const [openDialog, setOpenDialog] = React.useState(false);
   const [message, setMessage] = React.useState("");
   const [searchQuery, setSearchQuery] = React.useState("");
@@ -56,10 +49,6 @@ const EmployeeManagementPage = () => {
     setMessage("");
   };
 
-  const handleSendMessage = () => {
-    sendBroadcastMessage(message);
-    handleCloseDialog();
-  };
 
   const handleSearch = (query) => {
     setSearchQuery(query);
@@ -77,37 +66,9 @@ const EmployeeManagementPage = () => {
         <EmployeeList employees={employees} />
 
         <Divider sx={{ bgcolor: "black", height: "2px", mt: 5, mb: 2 }} />
-        <StyledButton
-          variant="contained"
-          onClick={handleOpenDialog}
-          sx={{ mb: 5 }}
-        >
-          Send Broadcast Message
-        </StyledButton>
+        
 
-        <Dialog open={openDialog} onClose={handleCloseDialog}>
-          <DialogTitle>Send Broadcast Message</DialogTitle>
-          <DialogContent>
-            <TextField
-              autoFocus
-              margin="dense"
-              label="Message"
-              fullWidth
-              multiline
-              rows={4}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-            />
-          </DialogContent>
-          <DialogActions>
-            <Button onClick={handleCloseDialog} color="primary">
-              Cancel
-            </Button>
-            <Button onClick={handleSendMessage} color="primary">
-              Send
-            </Button>
-          </DialogActions>
-        </Dialog>
+        
       </StyledContainer>
     </div>
   );

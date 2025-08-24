@@ -2,12 +2,9 @@ import React, { useState } from "react";
 import {
   TextField,
   Button,
-  Typography,
   Container,
   Box,
-  Link,
 } from "@mui/material";
-// import { makeStyles } from "@mui/styles";
 import { styled } from "@mui/material/styles";
 
 const useStyles = styled((theme) => ({
@@ -38,9 +35,7 @@ const LoginForm = ({ onLogin }) => {
   return (
     <Container maxWidth="xs">
       <Box className={classes.form}>
-        {/* <Typography variant="h4" align="center" gutterBottom>
-          Login
-        </Typography> */}
+        
         <form onSubmit={handleSubmit}>
           <TextField
             label="Username"
@@ -71,14 +66,7 @@ const LoginForm = ({ onLogin }) => {
             Login
           </Button>
         </form>
-        {/* <Box mt={2}>
-          <Typography variant="body2" align="center">
-            Don't have an account?{" "}
-            <Link href="/signup" variant="body2">
-              Sign up
-            </Link>
-          </Typography>
-        </Box> */}
+        
       </Box>
     </Container>
   );
